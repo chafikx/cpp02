@@ -6,12 +6,14 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 18:22:14 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/16 18:22:14 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/16 18:47:31 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FIXED_HPP
 # define FIXED_HPP
+
+# include <iostream>
 
 // nombre a virgule fixe : 8 bits pour la partie fractionnaire
 class Fixed
@@ -33,5 +35,8 @@ private:
 	int					_rawBits;
 	static const int	_fractionalBits = 8;
 };
+
+// affiche le nombre en float dans le flux
+std::ostream &operator<<(std::ostream &os, const Fixed &fixed);
 
 #endif

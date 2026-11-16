@@ -6,7 +6,7 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 18:22:14 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/16 18:22:14 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/16 18:47:31 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,11 @@ float Fixed::toFloat(void) const
 int Fixed::toInt(void) const
 {
 	return (this->_rawBits / (1 << _fractionalBits));
+}
+
+// affiche le nombre en float dans le flux
+std::ostream &operator<<(std::ostream &os, const Fixed &fixed)
+{
+	os << fixed.toFloat();
+	return (os);
 }
