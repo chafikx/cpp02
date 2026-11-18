@@ -6,7 +6,7 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:36:08 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/18 18:11:45 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:38:27 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,6 +151,38 @@ Fixed Fixed::operator/(const Fixed &other) const
 	dividend = static_cast<long long>(this->_rawBits) * (1 << _fractionalBits);
 	result.setRawBits(static_cast<int>(dividend / other._rawBits));
 	return (result);
+}
+
+// pre-increment : on ajoute le plus petit pas (1 / 256) et on renvoie l'objet
+Fixed &Fixed::operator++(void)
+{
+	this->_rawBits++;
+	return (*this);
+}
+
+// post-increment : on renvoie une copie de l'ancienne valeur
+Fixed Fixed::operator++(int)
+{
+	Fixed old(*this);
+
+	this->_rawBits++;
+	return (old);
+}
+
+// pre-decrement : on enleve le plus petit pas et on renvoie l'objet
+Fixed &Fixed::operator--(void)
+{
+	this->_rawBits--;
+	return (*this);
+}
+
+// post-decrement : on renvoie une copie de l'ancienne valeur
+Fixed Fixed::operator--(int)
+{
+	Fixed old(*this);
+
+	this->_rawBits--;
+	return (old);
 }
 
 // affiche le nombre en float dans le flux
