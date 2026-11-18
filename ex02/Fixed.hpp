@@ -6,7 +6,7 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:36:08 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/18 18:38:27 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/18 19:04:53 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,11 @@ public:
 	Fixed	operator++(int);
 	Fixed	&operator--(void);
 	Fixed	operator--(int);
+
+	static Fixed		&min(Fixed &a, Fixed &b);
+	static const Fixed	&min(const Fixed &a, const Fixed &b);
+	static Fixed		&max(Fixed &a, Fixed &b);
+	static const Fixed	&max(const Fixed &a, const Fixed &b);
 
 private:
 	int					_rawBits;

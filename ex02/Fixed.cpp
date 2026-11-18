@@ -6,7 +6,7 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:36:08 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/18 18:38:27 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/18 19:04:53 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -183,6 +183,30 @@ Fixed Fixed::operator--(int)
 
 	this->_rawBits--;
 	return (old);
+}
+
+// renvoie une reference vers le plus petit des deux (version modifiable)
+Fixed &Fixed::min(Fixed &a, Fixed &b)
+{
+	return ((b < a) ? b : a);
+}
+
+// renvoie une reference vers le plus petit des deux (version const)
+const Fixed &Fixed::min(const Fixed &a, const Fixed &b)
+{
+	return ((b < a) ? b : a);
+}
+
+// renvoie une reference vers le plus grand des deux (version modifiable)
+Fixed &Fixed::max(Fixed &a, Fixed &b)
+{
+	return ((a < b) ? b : a);
+}
+
+// renvoie une reference vers le plus grand des deux (version const)
+const Fixed &Fixed::max(const Fixed &a, const Fixed &b)
+{
+	return ((a < b) ? b : a);
 }
 
 // affiche le nombre en float dans le flux
