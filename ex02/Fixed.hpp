@@ -6,7 +6,7 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:36:08 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/18 17:36:08 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:11:45 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,11 @@ public:
 	bool	operator<=(const Fixed &other) const;
 	bool	operator==(const Fixed &other) const;
 	bool	operator!=(const Fixed &other) const;
+
+	Fixed	operator+(const Fixed &other) const;
+	Fixed	operator-(const Fixed &other) const;
+	Fixed	operator*(const Fixed &other) const;
+	Fixed	operator/(const Fixed &other) const;
 
 private:
 	int					_rawBits;

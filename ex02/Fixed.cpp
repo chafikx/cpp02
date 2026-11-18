@@ -6,7 +6,7 @@
 /*   By: chbenhiz <chbenhiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:36:08 by chbenhiz          #+#    #+#             */
-/*   Updated: 2026/11/18 17:36:08 by chbenhiz         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:11:45 by chbenhiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,46 @@ bool Fixed::operator==(const Fixed &other) const
 bool Fixed::operator!=(const Fixed &other) const
 {
 	return (this->_rawBits != other._rawBits);
+}
+
+// addition : on additionne les valeurs brutes
+Fixed Fixed::operator+(const Fixed &other) const
+{
+	Fixed result;
+
+	result.setRawBits(this->_rawBits + other._rawBits);
+	return (result);
+}
+
+// soustraction : on soustrait les valeurs brutes
+Fixed Fixed::operator-(const Fixed &other) const
+{
+	Fixed result;
+
+	result.setRawBits(this->_rawBits - other._rawBits);
+	return (result);
+}
+
+// multiplication : on passe en long long pour ne pas deborder, puis on divise par 256
+Fixed Fixed::operator*(const Fixed &other) const
+{
+	Fixed		result;
+	long long	product;
+
+	product = static_cast<long long>(this->_rawBits) * other._rawBits;
+	result.setRawBits(static_cast<int>(product / (1 << _fractionalBits)));
+	return (result);
+}
+
+// division : on multiplie d'abord par 256 pour garder la precision (division par 0 = crash accepte)
+Fixed Fixed::operator/(const Fixed &other) const
+{
+	Fixed		result;
+	long long	dividend;
+
+	dividend = static_cast<long long>(this->_rawBits) * (1 << _fractionalBits);
+	result.setRawBits(static_cast<int>(dividend / other._rawBits));
+	return (result);
 }
 
 // affiche le nombre en float dans le flux
